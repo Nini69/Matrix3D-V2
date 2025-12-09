@@ -47,6 +47,7 @@ fi
 mkdir -p /root/.jupyter
 JPORT="${JUPYTER_PORT:-8888}"
 JTOKEN="${JUPYTER_TOKEN:-}"
+JALLOW_ORIGIN="${JUPYTER_ALLOW_ORIGIN:-*}"
 cat >/root/.jupyter/jupyter_server_config.py <<EOF
 c.ServerApp.ip = '0.0.0.0'
 c.ServerApp.port = ${JPORT}
@@ -54,6 +55,8 @@ c.ServerApp.open_browser = False
 c.ServerApp.allow_root = True
 c.ServerApp.token = '${JTOKEN}'
 c.ServerApp.password = ''
+c.ServerApp.allow_origin = '${JALLOW_ORIGIN}'
+c.ServerApp.disable_check_xsrf = True
 EOF
 
 # Set working dir to Matrix-3D for Jupyter
