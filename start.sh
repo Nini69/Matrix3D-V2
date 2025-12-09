@@ -59,13 +59,22 @@ EOF
 # Set working dir to Matrix-3D for Jupyter
 cd "${MATRIX3D_DIR}" || cd /workspace || cd /
 
+# Force-disable tokens/passwords (Jupyter 2.x)
+export JUPYTER_TOKEN=""
+export JUPYTER_PASSWORD=""
+
 if [ "${START_JUPYTER:-1}" != "0" ]; then
   exec jupyter lab \
     --config=/root/.jupyter/jupyter_server_config.py \
     --no-browser \
     --allow-root \
     --ip=0.0.0.0 \
-    --port="${JPORT}"
+    --port="${JPORT}" \
+    --ServerApp.token='' \
+    --ServerApp.password='' \
+    --IdentityProvider.token='' \
+    --NotebookApp.token='' \
+    --NotebookApp.password=''
 fi
 
 # Fallback: open a shell if Jupyter is disabled
